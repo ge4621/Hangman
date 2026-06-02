@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?> 
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd"> 
+<mapper namespace="com.example.demo.mapper.MainMapper"> 
+
+	<select id="findAll" resultType="MainDto"> 
+		SELECT 
+			WORD_ID, 
+			WORD, 
+			CATEGORY 
+		FROM WORD 
+	</select> 
+	
+	<select id="getRandomWord" resultType="MainDto">
+
+	    SELECT 
+	    	WORD_ID, 
+	    	WORD, 
+	    	CATEGORY 
+	    FROM (
+	    	SELECT
+	    		WORD_ID, 
+	    		WORD, 
+	    		CATEGORY 
+	    	FROM WORD 
+	    	ORDER BY DBMS_RANDOM.VALUE 
+	    	) WHERE ROWNUM = 1
+	
+	</select>
+	
+</mapper>
